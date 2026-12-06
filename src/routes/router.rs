@@ -1,5 +1,5 @@
 use crate::configuration::{AuthSettings, EmailSettings};
-use crate::routes::{email, health_check, users};
+use crate::routes::{email, health_check, password_reset, users};
 use axum::{
     Router,
     extract::FromRef,
@@ -48,6 +48,14 @@ pub fn create_router(state: AppState) -> Router {
         .route("/users", post(users::create_user))
         .route("/sign-in", post(users::sign_in))
         .route("/sign-out", post(users::sign_out))
+        .route(
+            "/password-reset",
+            post(password_reset::request_password_reset),
+        )
+        .route(
+            "/password-reset/confirm",
+            post(password_reset::confirm_password_reset),
+        )
         .layer(cors)
         .with_state(state)
 }

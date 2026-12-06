@@ -11,10 +11,15 @@ services:
     volumes:
       - db_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      # `-h 127.0.0.1` forces a TCP check. Without it pg_isready uses the unix
+      # socket, which reports ready while the image's first-run init server is
+      # still running (it only listens on the socket), so `migrate` would start
+      # before Postgres accepts the TCP connections it actually uses.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d makrust"]
       interval: 5s
       timeout: 5s
-      retries: 3
+      retries: 5
+      start_period: 10s
 
   # only used to run migrations, it's destroyed right after.
   migrate:

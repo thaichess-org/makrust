@@ -9,4 +9,8 @@ type UserRecord = {
   last_seen_at: string | null
 }
 
-export type { UserRecord }
+type MessageResponse = {
+  message: string
+}
+
+export type { MessageResponse, UserRecord }

@@ -45,6 +45,7 @@ impl From<QueryError<PostmarkClientError>> for EmailError {
 pub async fn send_email(
     recipient: String,
     subject: String,
+    body: String,
     email: &EmailSettings,
 ) -> Result<(), EmailError> {
     let client = PostmarkClient::builder()
@@ -56,9 +57,7 @@ pub async fn send_email(
         .subject(subject)
         .from(email.sender.clone())
         .to(recipient)
-        .body(Body::text(
-            "This is the admin team from thaichess.org".to_string(),
-        ))
+        .body(Body::text(body))
         .build();
 
     let response = req.execute(&client).await?;
@@ -111,6 +110,7 @@ mod tests {
         let result = send_email(
             "receiver@example.com".to_string(),
             "hello".to_string(),
+            "This is the admin team from thaichess.org".to_string(),
             &settings,
         )
         .await;
@@ -136,6 +136,7 @@ mod tests {
         let result = send_email(
             "receiver@example.com".to_string(),
             "hello".to_string(),
+            "This is the admin team from thaichess.org".to_string(),
             &settings,
         )
         .await;
@@ -173,6 +174,7 @@ mod tests {
         let result = send_email(
             "receiver@example.com".to_string(),
             "hello".to_string(),
+            "This is the admin team from thaichess.org".to_string(),
             &settings,
         )
         .await;
@@ -205,6 +207,7 @@ mod tests {
         let result = send_email(
             "receiver@example.com".to_string(),
             "hello".to_string(),
+            "This is the admin team from thaichess.org".to_string(),
             &settings,
         )
         .await;
@@ -223,6 +226,7 @@ mod tests {
         let result = send_email(
             "receiver@example.com".to_string(),
             "hello".to_string(),
+            "This is the admin team from thaichess.org".to_string(),
             &settings,
         )
         .await;

@@ -10,7 +10,7 @@
 - [x] Sign in logic.
 - [x] Session creation logic — update `users.last_seen_at` when it is `NULL` or older than ~15 minutes.
 - [x] Sign out logic — remove user's session.
-- [ ] Password reset via email.
+- [x] Password reset via email.
 
 ## Email
 

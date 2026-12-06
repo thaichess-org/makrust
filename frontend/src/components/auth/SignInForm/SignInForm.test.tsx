@@ -13,6 +13,10 @@ const mockNavigate = vi.fn()
 
 vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => mockNavigate,
+  // A plain <a> stands in for the router's Link, so tests don't need a router.
+  Link: ({ to, children }: { to: string; children: React.ReactNode }) => (
+    <a href={to}>{children}</a>
+  ),
 }))
 
 beforeEach(() => {
@@ -30,6 +34,15 @@ describe('SignInForm', () => {
 
     expect(screen.getByLabelText('Username')).toBeInTheDocument()
     expect(screen.getByLabelText('Password')).toBeInTheDocument()
+  })
+
+  it('links to the forgot password page', () => {
+    renderWithProviders(<SignInForm />)
+
+    expect(screen.getByRole('link', { name: 'Forgot password?' })).toHaveAttribute(
+      'href',
+      '/forgot-password',
+    )
   })
 
   it('shows a validation error and does not submit when fields are empty', async () => {

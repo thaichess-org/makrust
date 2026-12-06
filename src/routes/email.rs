@@ -7,6 +7,7 @@ pub async fn send(State(state): State<AppState>, Path(recipient): Path<String>) 
     let result = send_email(
         recipient,
         "testing thaichess emails".to_string(),
+        "This is the admin team from thaichess.org".to_string(),
         &state.email,
     )
     .await;

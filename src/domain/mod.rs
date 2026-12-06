@@ -1,7 +1,9 @@
 mod auth;
 mod email;
 mod new_user;
+mod password_reset;
 
-pub use auth::{Session, SessionError, is_last_seen_stale};
-pub use email::{EmailError, send_email};
-pub use new_user::{NewUser, NewUserError, Password, PasswordError};
+pub use auth::*;
+pub use email::*;
+pub use new_user::*;
+pub use password_reset::*;

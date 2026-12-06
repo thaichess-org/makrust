@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 
@@ -39,6 +39,19 @@ const SignUpForm = () => {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
+  const handleUsernameChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => setUsername(e.target.value),
+    [],
+  )
+  const handleEmailChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value),
+    [],
+  )
+  const handlePasswordChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value),
+    [],
+  )
+
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const signUpMutation = useMutation({
@@ -47,11 +60,11 @@ const SignUpForm = () => {
       queryClient.setQueryData(['me'], user)
       await navigate({ to: '/' })
     },
-    onError: (error) => {
-      if (error instanceof SignUpRequestError) {
+    onError: (err) => {
+      if (err instanceof SignUpRequestError) {
         setError(
-          error.status === 400 || error.status === 409
-            ? error.message
+          err.status === 400 || err.status === 409
+            ? err.message
             : 'Something went wrong. Please try again.',
         )
       } else {
@@ -60,15 +73,18 @@ const SignUpForm = () => {
     },
   })
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (!username || !password || !email) {
-      setError('Please fill in all fields.')
-      return
-    }
-    setError('')
-    signUpMutation.mutate({ username, email, password })
-  }
+  const handleSubmit = useCallback(
+    (e: React.SubmitEvent<HTMLFormElement>) => {
+      e.preventDefault()
+      if (!username || !password || !email) {
+        setError('Please fill in all fields.')
+        return
+      }
+      setError('')
+      signUpMutation.mutate({ username, email, password })
+    },
+    [username, email, password, signUpMutation],
+  )
 
   return (
     <div>
@@ -83,7 +99,7 @@ const SignUpForm = () => {
             type="text"
             id="username"
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={handleUsernameChange}
             placeholder="Enter your username"
             autoComplete="username"
           />
@@ -94,7 +110,7 @@ const SignUpForm = () => {
             type="email"
             id="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={handleEmailChange}
             placeholder="Enter your email"
           />
         </div>
@@ -104,7 +120,7 @@ const SignUpForm = () => {
             type="password"
             id="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={handlePasswordChange}
             placeholder="Enter your password"
           />
         </div>

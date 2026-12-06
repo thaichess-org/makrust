@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 
 import type { UserRecord } from '../../../lib/types'
 import { API_URL } from '../../../lib/api'
@@ -53,15 +53,26 @@ const SignInForm = () => {
     },
   })
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (!username || !password) {
-      setError('Please fill in all fields.')
-      return
-    }
-    setError('')
-    signInMutation.mutate({ username, password })
-  }
+  const handleSubmit = useCallback(
+    (e: React.SubmitEvent<HTMLFormElement>) => {
+      e.preventDefault()
+      if (!username || !password) {
+        setError('Please fill in all fields.')
+        return
+      }
+      setError('')
+      signInMutation.mutate({ username, password })
+    },
+    [username, password, signInMutation],
+  )
+
+  const handleUsernameChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setUsername(e.target.value)
+  }, [])
+
+  const handlePasswordChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setPassword(e.target.value)
+  }, [])
 
   return (
     <div>
@@ -76,7 +87,7 @@ const SignInForm = () => {
             type="text"
             id="username"
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={handleUsernameChange}
             placeholder="Enter your username"
             autoComplete="username"
           />
@@ -87,7 +98,7 @@ const SignInForm = () => {
             type="password"
             id="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={handlePasswordChange}
             placeholder="Enter your password"
           />
         </div>
@@ -96,6 +107,8 @@ const SignInForm = () => {
           {signInMutation.isPending ? 'Signing in…' : 'Sign In'}
         </button>
       </form>
+
+      <Link to="/forgot-password">Forgot password?</Link>
     </div>
   )
 }

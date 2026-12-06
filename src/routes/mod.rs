@@ -1,5 +1,6 @@
 mod email;
 mod health_check;
+mod password_reset;
 mod router;
 mod users;
 
