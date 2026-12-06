@@ -27,7 +27,7 @@
 
 - [ ] friend requests
 - [ ] game challenge
-- [ ] your turn to play for correspondce play
+- [ ] your turn to play for correspondence play
 - [ ] also correspondence reminder, 1day/12hours before deadline
 
 ## User
@@ -55,7 +55,7 @@
 - [x] Create sign in/up components.
 - [x] Set up tests
 - [ ] Work on the basic look of the player's profile. Maybe find way to create some avatar on the FE?
-- [ ] Add React bindings for the makruk-ground board library.
+- [x] Add React bindings for the makruk-ground board library.
 - [ ] Deploy makrukops library to NPM.
 - [ ] Find best way to trigger alerts for when user receives a message or app event. Maybe user SSE?
 - [ ] Top banner alert to remind users of things like confirm email.

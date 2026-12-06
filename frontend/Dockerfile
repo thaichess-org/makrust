@@ -13,4 +13,4 @@ EXPOSE 3000
 # --host makes Vite listen on 0.0.0.0 so the port published in
 # docker-compose.yml can actually reach it; without it Vite only
 # binds to localhost *inside* the container.
-CMD ["npm", "run", "dev", "--", "--host"]
+CMD ["sh", "-c", "npm install && exec npm run dev -- --host"]
